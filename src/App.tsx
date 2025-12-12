@@ -28,8 +28,6 @@ const handleAddUser=()=>{
   setModalAdd(true)
 }
 
-console.log(addUser);
-
   return (
     <>
     <div className="container">

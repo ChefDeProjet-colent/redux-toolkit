@@ -4,7 +4,6 @@ import type { NotificationType } from '../../redux/types'
 import './notification.css'
 import { getNotifications } from '../../redux/selectors/getNotif'
 import { deleteNotif } from '../../redux/notificationSlice'
-import { useEffect } from 'react'
 interface Props {}
 
 function Notification(props: Props) {
@@ -14,13 +13,7 @@ function Notification(props: Props) {
     const handleDelete=(notification:NotificationType)=>{
         dispatch(deleteNotif(notification))
     }
-    useEffect(()=>{
-        setTimeout(() => {      
-            notifications.map((notification:NotificationType)=>{
-                dispatch(deleteNotif(notification))
-            })
-        }, 2000);
-    },[notifications])
+
     return (
         <div className="Notifications">
             {notifications.map((notification:NotificationType)=>{
